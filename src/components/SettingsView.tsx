@@ -19,15 +19,25 @@ import {
   X,
   AlertTriangle,
   ExternalLink,
+  Sun,
+  Moon,
+  Monitor,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 interface SettingsViewProps {
   darkMode?: boolean;
+  themeMode?: 'light' | 'dark' | 'system';
+  onThemeChange?: (mode: 'light' | 'dark' | 'system') => void;
   onBack: () => void;
 }
 
-export const SettingsView: React.FC<SettingsViewProps> = ({ darkMode = false, onBack }) => {
+export const SettingsView: React.FC<SettingsViewProps> = ({
+  darkMode = false,
+  themeMode = 'system',
+  onThemeChange,
+  onBack,
+}) => {
   // Settings persistent state in localStorage with defaults
   const [hapticFeedback, setHapticFeedback] = useState<boolean>(() => {
     const saved = localStorage.getItem('pk_haptic_feedback');
@@ -164,10 +174,18 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ darkMode = false, on
     setActiveModal('sponsor');
   };
 
+  const handleSelectTheme = (mode: 'light' | 'dark' | 'system') => {
+    triggerHaptic();
+    if (onThemeChange) {
+      onThemeChange(mode);
+    }
+    localStorage.setItem('pk_theme_mode', mode);
+    showToast(`Theme set to ${mode.toUpperCase()}`);
+  };
+
   return (
     <div
-      style={{ paddingBottom: 'var(--content-bottom-padding)' }}
-      className={`flex-1 flex flex-col px-4 pt-1 animate-in fade-in duration-200 ${
+      className={`w-full flex flex-col px-4 pt-1 animate-in fade-in duration-200 ${
         darkMode ? 'text-white' : 'text-[#121212]'
       }`}
     >
@@ -197,18 +215,70 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ darkMode = false, on
         <div>
           <h2 className="text-xl font-extrabold leading-tight tracking-tight">Preferences</h2>
           <p className="text-[10px] font-semibold tracking-wider text-gray-400 dark:text-white/40 uppercase mt-0.5">
-            PROTOCOL V1.0.9 • LOCAL
+            REDACT PROTOCOL V1.0.9 • LOCAL
           </p>
         </div>
       </div>
 
-      {/* 3. INTERFACE (Theme omitted as requested: "don't add colour, theme") */}
+      {/* 3. INTERFACE */}
       <div className="mt-4">
         <div className="px-1 mb-2">
           <span className="text-[11px] font-bold text-gray-400 dark:text-white/40 tracking-[0.15em] uppercase">
             INTERFACE
           </span>
         </div>
+
+        {/* Theme Selector Segment (Light, Dark, System) matching reference screenshot */}
+        <div className="grid grid-cols-3 gap-2.5 mb-3">
+          {/* Light */}
+          <button
+            type="button"
+            onClick={() => handleSelectTheme('light')}
+            className={`py-3.5 rounded-2xl flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-95 border ${
+              themeMode === 'light'
+                ? 'bg-[#121212] text-white border-[#121212] shadow-sm dark:bg-white dark:text-[#121212]'
+                : darkMode
+                ? 'bg-[#1C1C1E] border-white/10 text-gray-400 hover:text-white'
+                : 'bg-white border-black/5 text-gray-600 hover:text-black'
+            }`}
+          >
+            <Sun className="w-5 h-5" />
+            <span className="text-[11px] font-bold tracking-wider uppercase">LIGHT</span>
+          </button>
+
+          {/* Dark */}
+          <button
+            type="button"
+            onClick={() => handleSelectTheme('dark')}
+            className={`py-3.5 rounded-2xl flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-95 border ${
+              themeMode === 'dark'
+                ? 'bg-[#121212] text-white border-[#121212] shadow-sm dark:bg-white dark:text-[#121212]'
+                : darkMode
+                ? 'bg-[#1C1C1E] border-white/10 text-gray-400 hover:text-white'
+                : 'bg-white border-black/5 text-gray-600 hover:text-black'
+            }`}
+          >
+            <Moon className="w-5 h-5" />
+            <span className="text-[11px] font-bold tracking-wider uppercase">DARK</span>
+          </button>
+
+          {/* System */}
+          <button
+            type="button"
+            onClick={() => handleSelectTheme('system')}
+            className={`py-3.5 rounded-2xl flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-95 border ${
+              themeMode === 'system'
+                ? 'bg-[#121212] text-white border-[#121212] shadow-sm dark:bg-white dark:text-[#121212]'
+                : darkMode
+                ? 'bg-[#1C1C1E] border-white/10 text-gray-400 hover:text-white'
+                : 'bg-white border-black/5 text-gray-600 hover:text-black'
+            }`}
+          >
+            <Monitor className="w-5 h-5" />
+            <span className="text-[11px] font-bold tracking-wider uppercase">SYSTEM</span>
+          </button>
+        </div>
+
         <div
           className={`rounded-[26px] border shadow-xs overflow-hidden ${
             darkMode ? 'bg-[#1C1C1E] border-white/10' : 'bg-white border-black/5'
@@ -532,7 +602,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ darkMode = false, on
             <ChevronRight className="w-4 h-4 text-gray-300 dark:text-white/30" />
           </button>
 
-          {/* About PaperKnife */}
+          {/* About Redact */}
           <button
             type="button"
             onClick={() => {
@@ -552,7 +622,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ darkMode = false, on
                 <Info className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-sm font-bold leading-tight">About PaperKnife</h3>
+                <h3 className="text-sm font-bold leading-tight">About Redact</h3>
                 <p className="text-[10px] font-semibold text-gray-400 dark:text-white/40 tracking-wider uppercase mt-0.5">
                   PROTOCOL DETAILS
                 </p>
@@ -672,14 +742,20 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ darkMode = false, on
 
       {/* Interactive Modals */}
       {activeModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150"
+          style={{ touchAction: 'none' }}
+          onClick={() => setActiveModal(null)}
+        >
           <div
-            className={`w-full max-w-sm rounded-[28px] p-6 shadow-2xl border flex flex-col animate-in zoom-in-95 duration-150 ${
+            className={`w-full max-w-sm max-h-[85dvh] rounded-[28px] p-6 shadow-2xl border flex flex-col overflow-hidden animate-in zoom-in-95 duration-150 ${
               darkMode ? 'bg-[#1C1C1E] border-white/10 text-white' : 'bg-white border-black/10 text-[#121212]'
             }`}
+            style={{ touchAction: 'pan-y' }}
+            onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center justify-between mb-4 flex-shrink-0">
               <div className="flex items-center gap-2.5">
                 {activeModal === 'sponsor' && (
                   <div className="w-9 h-9 rounded-xl bg-pink-100 dark:bg-pink-500/20 text-[#E03A30] flex items-center justify-center">
@@ -712,9 +788,9 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ darkMode = false, on
                   </div>
                 )}
                 <h3 className="text-base font-bold">
-                  {activeModal === 'sponsor' && 'Sponsor PaperKnife'}
+                  {activeModal === 'sponsor' && 'Sponsor Redact'}
                   {activeModal === 'report' && 'GitHub Issue Tracker'}
-                  {activeModal === 'about' && 'About PaperKnife'}
+                  {activeModal === 'about' && 'About Redact'}
                   {activeModal === 'privacy' && 'Privacy Protocol Spec'}
                   {activeModal === 'restore' && 'Restore Preferences?'}
                   {activeModal === 'nuke' && 'Irreversible Wipedown?'}
@@ -730,11 +806,18 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ darkMode = false, on
             </div>
 
             {/* Modal Body */}
-            <div className="text-xs leading-relaxed text-gray-600 dark:text-white/70 space-y-3">
+            <div
+              className="text-xs leading-relaxed text-gray-600 dark:text-white/70 space-y-3 flex-1 min-h-0 overflow-y-auto no-scrollbar pr-1"
+              style={{
+                WebkitOverflowScrolling: 'touch',
+                overscrollBehavior: 'contain',
+                touchAction: 'pan-y',
+              }}
+            >
               {activeModal === 'sponsor' && (
                 <>
                   <p>
-                    PaperKnife is an open, private client-side document and image processing toolkit.
+                    Redact is an open, private client-side document and image processing engine.
                     No servers, no tracking, no data harvesting.
                   </p>
                   <p className="font-medium text-gray-900 dark:text-white">
@@ -761,7 +844,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ darkMode = false, on
               {activeModal === 'about' && (
                 <>
                   <p>
-                    <strong>PaperKnife Core Engine</strong> executes 100% locally in your browser environment.
+                    <strong>Redact Secure Engine</strong> executes 100% locally in your browser environment.
                   </p>
                   <div className={`p-3 rounded-2xl border text-[11px] space-y-1.5 ${
                     darkMode ? 'bg-black/30 border-white/10' : 'bg-gray-50 border-black/5'
@@ -809,7 +892,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ darkMode = false, on
             </div>
 
             {/* Modal Actions */}
-            <div className="mt-6 flex items-center justify-end gap-2.5">
+            <div className="mt-4 flex items-center justify-end gap-2.5 flex-shrink-0 pt-2">
               <button
                 type="button"
                 onClick={() => setActiveModal(null)}

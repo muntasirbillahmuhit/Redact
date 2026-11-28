@@ -120,7 +120,14 @@ export const FormatConverter: React.FC<FormatConverterProps> = ({
   const detectedSource = activeFile ? detectFormat(activeFile) : '';
 
   return (
-    <div className="flex flex-col h-full px-4 pt-2 pb-6 space-y-4">
+    <div
+      className="flex-1 min-h-0 min-w-0 overflow-y-auto no-scrollbar flex flex-col px-4 pt-2 pb-8 space-y-4"
+      style={{
+        WebkitOverflowScrolling: 'touch',
+        overscrollBehaviorY: 'contain',
+        touchAction: 'pan-y',
+      }}
+    >
       <input
         ref={fileInputRef}
         type="file"
@@ -130,7 +137,7 @@ export const FormatConverter: React.FC<FormatConverterProps> = ({
       />
 
       {/* Header */}
-      <div className="flex items-center justify-between px-1">
+      <div className="flex items-center justify-between px-1 flex-shrink-0">
         <div className="flex items-center gap-3">
           <div
             className={`w-10 h-10 rounded-2xl flex items-center justify-center ${

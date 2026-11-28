@@ -270,16 +270,22 @@ export const CoreEngineModal: React.FC<CoreEngineModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/60 backdrop-blur-md animate-in fade-in duration-200">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/60 backdrop-blur-md animate-in fade-in duration-200"
+      style={{ touchAction: 'none' }}
+      onClick={onClose}
+    >
       <div
-        className={`relative w-full max-w-[440px] max-h-[90vh] flex flex-col rounded-[32px] overflow-hidden shadow-2xl transition-all duration-300 ${
+        className={`relative w-full max-w-[440px] max-h-[88dvh] flex flex-col rounded-[32px] overflow-hidden shadow-2xl transition-all duration-300 ${
           darkMode
             ? 'bg-[#1C1516] text-white border border-white/10'
             : 'bg-[#FEFEFE] text-[#121212] border border-white/60'
         }`}
+        style={{ touchAction: 'pan-y' }}
+        onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header */}
-        <div className="p-5 pb-3 flex items-center justify-between border-b border-black/5 dark:border-white/10">
+        <div className="p-5 pb-3 flex items-center justify-between border-b border-black/5 dark:border-white/10 flex-shrink-0">
           <div className="flex items-center gap-3">
             <div
               className={`w-10 h-10 rounded-[14px] flex items-center justify-center ${
@@ -313,7 +319,14 @@ export const CoreEngineModal: React.FC<CoreEngineModalProps> = ({
         </div>
 
         {/* Scrollable Body */}
-        <div className="p-5 overflow-y-auto no-scrollbar space-y-5 flex-1">
+        <div
+          className="p-5 pb-8 overflow-y-auto no-scrollbar space-y-5 flex-1 min-h-0"
+          style={{
+            WebkitOverflowScrolling: 'touch',
+            overscrollBehavior: 'contain',
+            touchAction: 'pan-y',
+          }}
+        >
           {/* Success Banner */}
           {successMessage && (
             <div className="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex items-center gap-2.5 text-emerald-800 dark:text-emerald-300 text-xs font-semibold animate-in fade-in duration-200">
@@ -354,7 +367,14 @@ export const CoreEngineModal: React.FC<CoreEngineModalProps> = ({
                   />
                 </label>
               ) : (
-                <div className="space-y-2 max-h-48 overflow-y-auto no-scrollbar">
+                <div
+                  className="space-y-2 max-h-48 overflow-y-auto no-scrollbar"
+                  style={{
+                    WebkitOverflowScrolling: 'touch',
+                    overscrollBehavior: 'contain',
+                    touchAction: 'pan-y',
+                  }}
+                >
                   {mergeQueue.map((file, idx) => (
                     <div
                       key={idx}

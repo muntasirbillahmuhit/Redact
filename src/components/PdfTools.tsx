@@ -139,7 +139,14 @@ export const PdfTools: React.FC<PdfToolsProps> = ({
   };
 
   return (
-    <div className="flex flex-col h-full px-4 pt-2 pb-6 space-y-4">
+    <div
+      className="flex-1 min-h-0 min-w-0 overflow-y-auto no-scrollbar flex flex-col px-4 pt-2 pb-8 space-y-4"
+      style={{
+        WebkitOverflowScrolling: 'touch',
+        overscrollBehaviorY: 'contain',
+        touchAction: 'pan-y',
+      }}
+    >
       <input
         ref={pdfInputRef}
         type="file"
@@ -157,7 +164,7 @@ export const PdfTools: React.FC<PdfToolsProps> = ({
       />
 
       {/* Header */}
-      <div className="flex items-center justify-between px-1">
+      <div className="flex items-center justify-between px-1 flex-shrink-0">
         <div className="flex items-center gap-3">
           <div
             className={`w-10 h-10 rounded-2xl flex items-center justify-center ${
@@ -296,7 +303,14 @@ export const PdfTools: React.FC<PdfToolsProps> = ({
                 <p className="text-[10px] text-[#8A8A8A] mt-0.5">JPG, PNG, WebP or HEIC photos</p>
               </div>
             ) : (
-              <div className="space-y-2 max-h-40 overflow-y-auto no-scrollbar">
+              <div
+                className="space-y-2 max-h-40 overflow-y-auto no-scrollbar"
+                style={{
+                  WebkitOverflowScrolling: 'touch',
+                  overscrollBehavior: 'contain',
+                  touchAction: 'pan-y',
+                }}
+              >
                 {imageQueue.map((file, idx) => (
                   <div
                     key={idx}
@@ -511,7 +525,14 @@ export const PdfTools: React.FC<PdfToolsProps> = ({
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 max-h-64 overflow-y-auto no-scrollbar pt-1">
+              <div
+                className="grid grid-cols-2 gap-3 max-h-64 overflow-y-auto no-scrollbar pt-1"
+                style={{
+                  WebkitOverflowScrolling: 'touch',
+                  overscrollBehavior: 'contain',
+                  touchAction: 'pan-y',
+                }}
+              >
                 {pdfPages.map((page) => (
                   <div
                     key={page.pageNumber}

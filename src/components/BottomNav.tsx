@@ -97,7 +97,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
       style={{
         bottom: 'calc(var(--nav-bottom, 16px) + env(safe-area-inset-bottom, 0px))',
       }}
-      className="fixed inset-x-0 flex justify-center pointer-events-none z-30 px-5"
+      className="absolute inset-x-0 flex justify-center pointer-events-none z-30 px-4"
     >
       <nav
         aria-label="Bottom Navigation"

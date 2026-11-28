@@ -27,7 +27,7 @@ export const PhoneContainer: React.FC<PhoneContainerProps> = ({
         <div className="absolute bottom-28 left-6 w-72 h-60 rounded-full bg-[#E0ADA3]/60 dark:bg-[#2B1B1C]/60 blur-3xl pointer-events-none" />
 
         {/* App Content */}
-        <div className="relative flex-1 w-full flex flex-col overflow-hidden z-10">
+        <div className="relative flex-1 w-full min-h-0 min-w-0 flex flex-col overflow-hidden z-10">
           {children}
         </div>
       </div>
